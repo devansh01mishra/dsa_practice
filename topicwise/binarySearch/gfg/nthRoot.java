@@ -1,4 +1,4 @@
-package dsa_practice.topicwise.binarySearch;
+package dsa_practice.topicwise.binarySearch.gfg;
 
 import java.util.Scanner;
 

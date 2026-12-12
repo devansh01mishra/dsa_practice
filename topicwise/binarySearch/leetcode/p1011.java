@@ -1,8 +1,7 @@
-package dsa_practice.topicwise.binarySearch;
-
+package dsa_practice.topicwise.binarySearch.leetcode;
 import java.util.Scanner;
 
-public class lc1011 {
+public class p1011 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int cases = sc.nextInt();
