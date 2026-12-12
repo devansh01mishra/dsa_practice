@@ -1,4 +1,4 @@
-package dsa_practice.codeforces;
+package dsa_practice.potd.codeforces;
 
 import java.util.Scanner;
 import java.util.Arrays;

@@ -1,4 +1,4 @@
-package dsa_practice.leetcode;
+package dsa_practice.potd.leetcode;
 
 import java.util.HashMap;
 import java.util.Map;
