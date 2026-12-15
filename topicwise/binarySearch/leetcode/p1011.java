@@ -8,7 +8,7 @@ public class p1011 {
         for(int i = 0; i < cases; i++) {
             Solution sol = new Solution();
             sol.input(sc);
-            sol.output("Optimal");
+            sol.output();
         }
     }
 }
@@ -26,12 +26,7 @@ class Solution {
         for(int i = 0; i < size; i++) this.weights[i] = sc.nextInt();
     }
 
-    private int brute(int[] weights, int days) {
-        
-        return 0;
-    }
-
-    private int optimal(int[] weights, int days) {
+    private int solve(int[] weights, int days) {
         int max = 0, min = 0;
         for(int weight : weights) {
             max += weight;
@@ -55,13 +50,7 @@ class Solution {
         return min;
     }
 
-    public void output(String method) {
-        int result = 0;
-        if (method == "Optimal") {
-            result = optimal(weights, days);
-        } else if (method == "Brute") {
-            result = brute(weights, days);
-        }
-        System.out.println(result);
+    public void output() {
+        System.out.println(solve(weights, days));
     }
 }
