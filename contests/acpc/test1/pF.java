@@ -1,3 +1,5 @@
+package dsa_practice.contests.acpc.test1;
+
 import java.io.*;
 import java.util.*;
 
@@ -31,42 +33,45 @@ public class pF {
         void close() throws IOException { bw.flush(); bw.close(); }
     }
 
-    public static int solve(int n, int k, String s) {
-        int[] freq = new int[26];
-        int count = 0;
-        for(char ch: s.toCharArray()) {
-            if (freq[ch - 'a'] == 0) count++; 
-            freq[ch - 'a']++;
-        }
-        int freqOfD = freq['d' - 'a'];
-        if ( freqOfD != 0) {
-            int min = 0;
-            for (int i: freq) {
-                if (i < freqOfD) min += i;
-                else if (i > freqOfD + k) min += i - (freqOfD + k);
-            }
-            return min;
-        }
-        int min = 0, avg = n / count;
-        for (int i: freq) {
-            if (i < avg) min += i;
-            else if (i > avg + k) min += i - (avg + k);
-        }
-        return min;
-    }
-
-    public static void main(String[] args) throws Exception {
-        FastReader in = new FastReader();
-        FastWriter out = new FastWriter();
-
+    public static void solve(FastReader in, FastWriter out) throws Exception {
         int t = Integer.parseInt(in.nextLine());
         while (t-- > 0) {
             String[] indexes = in.nextLine().split("\\ ");
             String s = in.nextLine();
             int n = Integer.parseInt(indexes[0]);
             int k = Integer.parseInt(indexes[1]);
-            out.println(solve(n, k, s));
+            
+            int[] freq = new int[26];
+            
+            for(char ch: s.toCharArray()) {
+                freq[ch - 'a']++;
+            }
+
+            int res = n;
+
+            for(int f: freq) {
+                if (f == 0) continue; 
+                if (freq['d'-'a'] != 0 && (freq['d'-'a'] < f || freq['d'-'a'] > f + k)) continue;
+                
+                int min = 0;
+                for(int v: freq) {
+                    if (v == 0) continue;
+                    else if (v < f) min += v;
+                    else if (v > f + k) min += v - (f+k);
+                }
+
+                res = Math.min(res, min);
+            }
+
+            out.println(res);
         }
+    }
+
+    public static void main(String[] args) throws Exception {
+        FastReader in = new FastReader();
+        FastWriter out = new FastWriter();
+
+        solve(in, out);
 
         out.close();
     }
