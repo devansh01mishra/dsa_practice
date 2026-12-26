@@ -1,0 +1,58 @@
+package dsa_practice.topicwise.hashing.gfg;
+
+import java.io.*;
+import java.util.*;
+
+public class longestSubarray {
+    static class FastReader {
+        BufferedReader br;
+        StringTokenizer st;
+        FastReader() { br = new BufferedReader(new InputStreamReader(System.in)); }
+        String next() {
+            while (st == null || !st.hasMoreTokens()) {
+                try { st = new StringTokenizer(br.readLine()); }
+                catch (IOException e) { e.printStackTrace(); }
+            }
+            return st.nextToken();
+        }
+        int nextInt() { return Integer.parseInt(next()); }
+        long nextLong() { return Long.parseLong(next()); }
+        String nextLine() {
+            String str = "";
+            try { str = br.readLine(); }
+            catch (IOException e) { e.printStackTrace(); }
+            return str;
+        }
+    }
+
+    static class FastWriter {
+        BufferedWriter bw;
+        FastWriter() { bw = new BufferedWriter(new OutputStreamWriter(System.out)); }
+        void print(Object obj) throws IOException { bw.append(String.valueOf(obj)); }
+        void println(Object obj) throws IOException { print(obj); bw.append("\n"); }
+        void close() throws IOException { bw.flush(); bw.close(); }
+    }
+
+    public static void solve(FastReader in, FastWriter out) throws Exception {
+        int t = in.nextInt();
+        while (t-- > 0) {
+            int n = in.nextInt(), target = in.nextInt(), len = 0;
+            long sum = 0;
+            Map<Long, Integer> mp = new HashMap<>();
+            mp.put((long) 0, -1);
+            for (int i = 0; i < n; i++) {
+                sum += in.nextInt();
+                len = Math.max(len, i - mp.getOrDefault(sum - target, i));
+                if(!mp.containsKey(sum)) mp.put(sum, i);
+            }
+            out.println(len);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        FastReader in = new FastReader();
+        FastWriter out = new FastWriter();
+        solve(in, out);
+        out.close();
+    }
+}
